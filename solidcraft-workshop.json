@@ -1,9 +1,9 @@
 {
   "id": "din76-freistich",
-  "repo": "DEINNAME/solidcraft-din76-freistich",
+  "repo": "schkai1978-cell/solidcraft-din76-freistich",
   "kind": "plugin",
   "summary": "Gewindefreistich nach DIN 76-1:2025-10 (Form A/B außen, C/D innen) an einer gewählten Gewindefläche.",
   "tags": ["gewinde", "freistich", "din", "drehteile"],
   "licence": "MIT",
-  "homepage": "https://github.com/DEINNAME/solidcraft-din76-freistich"
+  "homepage": "https://github.com/schkai1978-cell/solidcraft-din76-freistich"
 }
