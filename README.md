@@ -8,7 +8,7 @@ Ein SolidCraft-Plugin, das einen **Gewindefreistich nach DIN 76-1:2025-10** in e
 Du wählst nur die Gewindefläche und die Fläche, an der das Gewinde endet. Durchmesser, Steigung,
 Innen/Außen und die Maße aus der Norm ermittelt das Plugin selbst.
 
-![Screenshot](docs/screenshot.png)
+![Screenshot](screenshot.png)
 
 ## Installation
 
