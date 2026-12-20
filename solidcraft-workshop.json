@@ -1,9 +1,17 @@
 {
+  "schema": 1,
   "id": "din76-freistich",
-  "repo": "schkai1978-cell/Solidcraft-Gewindefreistiche-DIN76",
+  "name": "DIN 76 Freistich",
   "kind": "plugin",
-  "summary": "Gewindefreistich nach DIN 76-1:2025-10 (Form A/B außen, C/D innen) an einer gewählten Gewindefläche.",
-  "tags": ["gewinde", "freistich", "din", "drehteile"],
+  "version": "0.2.0",
   "licence": "MIT",
-  "homepage": "https://github.com/schkai1978-cell/Solidcraft-Gewindefreistiche-DIN76"
+  "min_app_version": "0.68.0",
+  "summary": "Gewindefreistich nach DIN 76-1:2025-10: Form A/B für Außengewinde, Form C/D für Gewindebohrungen.",
+  "category": "generators",
+  "tags": ["threads", "din", "machining", "undercut"],
+  "permissions": ["commands:model", "commands:inspect", "commands:sketch", "commands:solid"],
+  "files": [
+    { "asset": "din76-freistich.zip", "role": "package" },
+    { "path": "Screenshot.png", "role": "image" }
+  ]
 }
