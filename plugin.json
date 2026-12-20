@@ -2,6 +2,7 @@
   "id": "din76-freistich",
   "name": "DIN 76 Freistich",
   "version": "0.2.0",
+"updates": {"github": "schkai1978-cell/solidcraft-din76-freistich"},
   "description": "Gewindefreistich nach DIN 76-1:2025-10: Form A/B für Außengewinde, Form C/D für Gewindebohrungen. Gewindefläche und Bund bzw. Endfläche wählen.",
   "capabilities": ["commands@0.2"],
   "runtime": {
