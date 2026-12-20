@@ -1,0 +1,30 @@
+{
+  "id": "din76-freistich",
+  "name": "DIN 76 Freistich",
+  "version": "0.2.0",
+  "description": "Gewindefreistich nach DIN 76-1:2025-10: Form A/B für Außengewinde, Form C/D für Gewindebohrungen. Gewindefläche und Bund bzw. Endfläche wählen.",
+  "capabilities": ["commands@0.2"],
+  "runtime": {
+    "module": "din76-freistich.wasm",
+    "commands": ["model.faces", "inspect.classify_points", "sketch.create", "sketch.line", "sketch.arc.three_point", "sketch.finish", "solid.revolve"],
+    "entries": [{
+      "name": "freistich",
+      "effect": "edit",
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Freistich erstellen",
+        "required": ["gewinde", "bund", "form", "steigung", "bohrung"],
+        "properties": {
+          "gewinde": {"type": "array", "title": "Gewindefläche", "description": "Die zylindrische Fläche des Gewindes: Bolzen (außen) oder Bohrung (innen).", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "bund": {"type": "array", "title": "Bund / Endfläche", "description": "Die ebene Fläche, an der das Gewinde endet: Schulter am Bolzen, Bohrungsgrund oder Absatz in der Bohrung.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "form": {"type": "string", "title": "Form", "default": "normal", "oneOf": [{"const": "normal", "title": "Regelfall (A außen, C innen)"}, {"const": "kurz", "title": "kurz (B außen, D innen)"}]},
+          "steigung": {"type": "string", "title": "Steigung P", "default": "auto", "description": "auto = Regelgewinde-Steigung aus dem Durchmesser", "enum": ["auto", "0.2", "0.25", "0.3", "0.35", "0.4", "0.45", "0.5", "0.6", "0.7", "0.75", "0.8", "1", "1.25", "1.5", "1.75", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6"]},
+          "bohrung": {"type": "string", "title": "Bohrung gezeichnet mit", "default": "auto", "description": "Nur für Innengewinde: ob die gewählte Bohrung den Nenn-Ø oder den Kernloch-Ø hat.", "oneOf": [{"const": "auto", "title": "automatisch erkennen"}, {"const": "nenn", "title": "Nenn-Ø D"}, {"const": "kern", "title": "Kernloch-Ø"}]}
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 76 Freistich"}]
+    }],
+    "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
+  }
+}
