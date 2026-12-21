@@ -3,7 +3,7 @@
   "id": "din76-freistich",
   "name": "DIN 76 Freistich",
   "kind": "plugin",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "licence": "MIT",
   "min_app_version": "0.68.0",
   "summary": "Gewindefreistich nach DIN 76-1:2025-10: Form A/B für Außengewinde, Form C/D für Gewindebohrungen.",
