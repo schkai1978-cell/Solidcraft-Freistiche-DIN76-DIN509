@@ -1,94 +1,100 @@
-# DIN 76 Freistich für SolidCraft
+# DIN 76 Thread Undercut for SolidCraft
 
-Ein SolidCraft-Plugin, das einen **Gewindefreistich nach DIN 76-1:2025-10** in ein Bauteil schneidet:
+A SolidCraft plugin that cuts a **thread undercut to DIN 76-1:2025-10** into a part:
 
-- **Form A / B** für Außengewinde (Bolzen, Schaft am Bund)
-- **Form C / D** für Innengewinde (Gewindebohrung am Bohrungsgrund oder Absatz)
+- **Form A / B** for external threads (bolt, shaft at a shoulder)
+- **Form C / D** for internal threads (tapped hole at the hole bottom or a step)
 
-Du wählst nur die Gewindefläche und die Fläche, an der das Gewinde endet. Durchmesser, Steigung,
-Innen/Außen und die Maße aus der Norm ermittelt das Plugin selbst.
+You only select the thread face and the face where the thread ends. The plugin works out the
+diameter, pitch, internal/external and the dimensions from the standard by itself.
 
 ![Screenshot](docs/Screenshot.png)
 
+## What's new in 0.3.0
+
+- User interface translated to English. No functional changes.
+
 ## Installation
 
-1. Lade `din76-freistich.zip` unter **Releases** herunter.
-2. Wähle in SolidCraft (Desktop) **Einstellungen > Plugins > Plugin installieren…** und dann die ZIP-Datei.
-3. Im Ribbon erscheint unter **Model** die Schaltfläche **DIN 76 Freistich**.
+1. Download `din76-freistich.zip` from **Releases**.
+2. In SolidCraft (desktop), choose **Settings > Plugins > Install plugin…** and select the ZIP file.
+3. A **DIN 76 Undercut** button appears in the ribbon under **Model**.
 
-Das Plugin braucht keine Dateien, Ordner oder besonderen Berechtigungen.
+The plugin needs no files, folders or special permissions.
 
-## Bedienung
+Updating from 0.2.x: after the update SolidCraft asks you to approve the plugin again, because the package has changed.
 
-1. Klicke auf **DIN 76 Freistich**.
-2. **Gewindefläche**: Wähle die zylindrische Fläche des Gewindes, also die Außenseite des Bolzens
-   oder die Wand der Bohrung.
-3. **Bund / Endfläche**: Wähle die ebene Fläche, an der das Gewinde endet: die Schulter am Bolzen,
-   den Bohrungsgrund oder einen Absatz in der Bohrung. Sie muss senkrecht zur Gewindeachse stehen
-   und am selben Körper liegen.
-4. Einstellungen:
+## Usage
 
-| Feld | Bedeutung |
+1. Click **DIN 76 Undercut**.
+2. **Thread face**: select the cylindrical face of the thread, i.e. the outside of the bolt
+   or the wall of the hole.
+3. **Shoulder / end face**: select the planar face where the thread ends: the shoulder on the bolt,
+   the bottom of the hole or a step inside the hole. It must be perpendicular to the thread axis
+   and belong to the same body.
+4. Settings:
+
+| Field | Meaning |
 |---|---|
-| **Form** | *Regelfall* (A außen, C innen) oder *kurz* (B außen, D innen) |
-| **Steigung P** | `auto` nimmt die Regelgewinde-Steigung zum Durchmesser. Für Feingewinde die Steigung wählen (0,2 bis 6 mm). |
-| **Bohrung gezeichnet mit** | Nur für Innengewinde: `automatisch erkennen`, `Nenn-Ø D` oder `Kernloch-Ø` |
+| **Form** | *Standard* (A external, C internal) or *Short* (B external, D internal) |
+| **Pitch P** | `auto` takes the coarse thread pitch for the diameter. For fine threads, choose the pitch (0.2 to 6 mm). |
+| **Hole modelled with** | Internal threads only: `Detect automatically`, `Nominal Ø D` or `Tap drill Ø` |
 
-5. Klicke auf **Freistich erstellen**.
+5. Click **Create undercut**.
 
-Das Ergebnis ist eine normale **Rotation (Schnitt)** mit Skizze in der Zeitleiste, zum Beispiel
-*Freistich DIN 76-A M10x1.5*. Du kannst sie wie jedes andere Feature bearbeiten, unterdrücken
-oder löschen.
+The result is a regular **Revolve (cut)** with a sketch in the timeline, for example
+*Freistich DIN 76-A M10x1.5*. You can edit, suppress or delete it like any other feature.
 
-## Was das Plugin berechnet
+## What the plugin calculates
 
-- **Innen oder außen** wird an der Flächennormale der Gewindefläche erkannt.
-- **Nenndurchmesser**: Bei Außengewinden ist es der Ø der Fläche. Eine Gewindebohrung darf mit
-  Nenn-Ø oder mit Kernloch-Ø (D − 1,0825·P bis D − P) gezeichnet sein. Bei Feingewinde wird der
-  Nenn-Ø gerundet (auf 0,1 mm unter 5 mm, sonst auf 0,5 mm).
-- **Normwerte** aus Tabelle 1 (außen) bzw. Tabelle 2 (innen): g1 min, g2 max, Radius r und
-  Freistich-Ø dg.
-- **Profil**: Die Grundlänge ist g1 min, mit dem Radius r am Bund. Die Flanke steht unter 30° und
-  wird nur steiler, wenn der Freistich sonst länger als g2 max würde. Bei Innengewinden wird die
-  Bohrung über die Freistichbreite auf den Nenn-Ø D aufgeweitet.
+- **Internal or external** is detected from the normal of the thread face.
+- **Nominal diameter**: for external threads it is the Ø of the face. A tapped hole may be modelled
+  with the nominal Ø or with the tap drill Ø (D − 1.0825·P to D − P). For fine threads the nominal Ø
+  is rounded (to 0.1 mm below 5 mm, otherwise to 0.5 mm).
+- **Standard values** from Table 1 (external) or Table 2 (internal): g1 min, g2 max, radius r and
+  undercut Ø dg.
+- **Profile**: the base length is g1 min, with the radius r at the shoulder. The flank is at 30°
+  and only gets steeper if the undercut would otherwise be longer than g2 max. For internal threads
+  the hole is widened to the nominal Ø D over the width of the undercut.
 
-## Prüfungen und Fehlermeldungen
+## Checks and error messages
 
-Das Plugin bricht mit einer Meldung am betroffenen Feld ab, wenn:
+The plugin stops with a message at the affected field if:
 
-- die Gewindefläche nicht zylindrisch ist oder die Endfläche nicht eben ist oder nicht senkrecht
-  zur Achse steht
-- die beiden Flächen an verschiedenen Körpern liegen
-- hinter der Endfläche kein Material ist (außen: der Bund ist nicht größer als der Gewinde-Ø;
-  innen: es ist kein Bohrungsgrund oder Absatz gewählt)
-- der Schaft bzw. die Bohrung kürzer als der Freistich oder die Wand zu dünn ist
-- der Ø kein Regelgewinde ist und keine Steigung gewählt wurde
+- the thread face is not cylindrical, or the end face is not planar or not perpendicular
+  to the axis
+- the two faces belong to different bodies
+- there is no material behind the end face (external: the shoulder is not larger than the thread Ø;
+  internal: no hole bottom or step is selected)
+- the shaft or hole is shorter than the undercut, or the wall is too thin
+- the Ø is not a coarse thread size and no pitch is selected
 
-## Grenzen
+## Limitations
 
-- Regelgewinde M1 bis M68 werden automatisch erkannt, Steigungen von 0,2 bis 6 mm.
-- Das Plugin läuft nicht von selbst neu. Wenn du den Durchmesser später änderst, lösche den
-  Freistich und erstelle ihn neu.
+- Coarse threads M1 to M68 are detected automatically; pitches from 0.2 to 6 mm.
+- The plugin does not rerun by itself. If you change the diameter later, delete the undercut
+  and create it again.
 
-## Aus dem Quellcode bauen
+## Building from source
 
-Das Plugin ist in Rust geschrieben (`src/lib.rs`, Schnittstelle in `wit/plugin.wit`):
+The plugin is written in Rust (`src/lib.rs`, interface in `wit/plugin.wit`):
 
 ```sh
 rustup target add wasm32-unknown-unknown
 cargo build --release --target wasm32-unknown-unknown
 ```
 
-Kopiere danach die `.wasm`-Datei aus `target/wasm32-unknown-unknown/release/` als
-`din76-freistich.wasm` neben `plugin.json` und packe beide in eine ZIP-Datei.
+Then copy the `.wasm` file from `target/wasm32-unknown-unknown/release/` as
+`din76-freistich.wasm` next to `plugin.json` and pack both, together with the `icons` folder,
+into a ZIP file.
 
-## Kompatibilität
+## Compatibility
 
-Benötigt SolidCraft **x.xx** oder neuer (Plugin-Schnittstelle `commands@0.2`).
+Requires SolidCraft **x.xx** or later (plugin interface `commands@0.2`).
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
 
-Die Maße stammen aus DIN 76-1:2025-10. Das Plugin ersetzt nicht die Norm. Prüfe kritische
-Bauteile anhand der Originalnorm.
+The dimensions are taken from DIN 76-1:2025-10. The plugin does not replace the standard. Check
+critical parts against the original standard.
