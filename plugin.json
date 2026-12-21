@@ -1,9 +1,9 @@
 {
   "id": "din76-freistich",
-  "name": "DIN 76 Freistich",
-  "version": "0.2.0",
-       "updates": {"github": "schkai1978-cell/Solidcraft-Gewindefreistiche-DIN76"},
-  "description": "Gewindefreistich nach DIN 76-1:2025-10: Form A/B für Außengewinde, Form C/D für Gewindebohrungen. Gewindefläche und Bund bzw. Endfläche wählen.",
+  "name": "DIN 76 Thread Undercut",
+  "version": "0.3.0",
+  "updates": {"github": "schkai1978-cell/Solidcraft-Gewindefreistiche-DIN76"},
+  "description": "Thread undercut to DIN 76-1:2025-10: form A/B for external threads, form C/D for tapped holes. Select the thread face and the shoulder or end face.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "din76-freistich.wasm",
@@ -13,18 +13,19 @@
       "effect": "edit",
       "input_schema": {
         "type": "object",
+        "x-solidcraft-icon": "icons/din76.svg",
         "x-solidcraft-field-order": "declared",
-        "x-solidcraft-submit-label": "Freistich erstellen",
+        "x-solidcraft-submit-label": "Create undercut",
         "required": ["gewinde", "bund", "form", "steigung", "bohrung"],
         "properties": {
-          "gewinde": {"type": "array", "title": "Gewindefläche", "description": "Die zylindrische Fläche des Gewindes: Bolzen (außen) oder Bohrung (innen).", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
-          "bund": {"type": "array", "title": "Bund / Endfläche", "description": "Die ebene Fläche, an der das Gewinde endet: Schulter am Bolzen, Bohrungsgrund oder Absatz in der Bohrung.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
-          "form": {"type": "string", "title": "Form", "default": "normal", "oneOf": [{"const": "normal", "title": "Regelfall (A außen, C innen)"}, {"const": "kurz", "title": "kurz (B außen, D innen)"}]},
-          "steigung": {"type": "string", "title": "Steigung P", "default": "auto", "description": "auto = Regelgewinde-Steigung aus dem Durchmesser", "enum": ["auto", "0.2", "0.25", "0.3", "0.35", "0.4", "0.45", "0.5", "0.6", "0.7", "0.75", "0.8", "1", "1.25", "1.5", "1.75", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6"]},
-          "bohrung": {"type": "string", "title": "Bohrung gezeichnet mit", "default": "auto", "description": "Nur für Innengewinde: ob die gewählte Bohrung den Nenn-Ø oder den Kernloch-Ø hat.", "oneOf": [{"const": "auto", "title": "automatisch erkennen"}, {"const": "nenn", "title": "Nenn-Ø D"}, {"const": "kern", "title": "Kernloch-Ø"}]}
+          "gewinde": {"type": "array", "title": "Thread face", "description": "The cylindrical face of the thread: shaft (external) or hole (internal).", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "bund": {"type": "array", "title": "Shoulder / end face", "description": "The planar face where the thread ends: shoulder on the shaft, bottom of the hole or step inside the hole.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "form": {"type": "string", "title": "Form", "default": "normal", "oneOf": [{"const": "normal", "title": "Standard (A external, C internal)"}, {"const": "kurz", "title": "Short (B external, D internal)"}]},
+          "steigung": {"type": "string", "title": "Pitch P", "default": "auto", "description": "auto = coarse thread pitch from the diameter", "enum": ["auto", "0.2", "0.25", "0.3", "0.35", "0.4", "0.45", "0.5", "0.6", "0.7", "0.75", "0.8", "1", "1.25", "1.5", "1.75", "2", "2.5", "3", "3.5", "4", "4.5", "5", "5.5", "6"]},
+          "bohrung": {"type": "string", "title": "Hole modelled with", "default": "auto", "description": "Internal threads only: whether the selected hole has the nominal Ø or the tap drill Ø.", "oneOf": [{"const": "auto", "title": "Detect automatically"}, {"const": "nenn", "title": "Nominal Ø D"}, {"const": "kern", "title": "Tap drill Ø"}]}
         }
       },
-      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 76 Freistich"}]
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 76 Undercut"}]
     }],
     "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
   }
