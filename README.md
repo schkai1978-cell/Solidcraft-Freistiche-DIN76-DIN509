@@ -90,7 +90,7 @@ into a ZIP file.
 
 ## Compatibility
 
-Requires SolidCraft **x.xx** or later (plugin interface `commands@0.2`).
+Requires SolidCraft **0.68.0** or later (plugin interface `commands@0.2`).
 
 ## License
 
