@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "id": "din76-freistich",
-  "name": "DIN 76 Thread Undercut",
+  "name": "DIN 76 / DIN 509 Undercuts",
   "kind": "plugin",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "licence": "MIT",
   "min_app_version": "0.68.0",
-  "summary": "Thread undercut to DIN 76-1:2025-10: form A/B for external threads, form C/D for tapped holes.",
+  "summary": "Undercuts to DIN 76-1:2025-10 for threads (forms A to D) and DIN 509:2006-12 for shafts (forms E and F).",
   "category": "generators",
-  "tags": ["threads", "din", "machining", "undercut"],
+  "tags": ["threads", "shafts", "din", "machining", "undercut"],
   "permissions": ["commands:model", "commands:inspect", "commands:sketch", "commands:solid"],
   "files": [
     { "asset": "din76-freistich.zip", "role": "package" },

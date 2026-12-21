@@ -1,9 +1,9 @@
 {
   "id": "din76-freistich",
-  "name": "DIN 76 Thread Undercut",
-  "version": "0.3.0",
-  "updates": {"github": "schkai1978-cell/Solidcraft-Gewindefreistiche-DIN76"},
-  "description": "Thread undercut to DIN 76-1:2025-10: form A/B for external threads, form C/D for tapped holes. Select the thread face and the shoulder or end face.",
+  "name": "DIN 76 / DIN 509 Undercuts",
+  "version": "0.4.0",
+  "updates": {"github": "schkai1978-cell/Solidcraft-Freistiche-DIN76-DIN509"},
+  "description": "Undercuts to DIN 76-1:2025-10 for threads (forms A to D) and DIN 509:2006-12 for shafts (forms E and F). Select the cylindrical face and the shoulder or end face.",
   "capabilities": ["commands@0.2"],
   "runtime": {
     "module": "din76-freistich.wasm",
@@ -25,7 +25,25 @@
           "bohrung": {"type": "string", "title": "Hole modelled with", "default": "auto", "description": "Internal threads only: whether the selected hole has the nominal Ø or the tap drill Ø.", "oneOf": [{"const": "auto", "title": "Detect automatically"}, {"const": "nenn", "title": "Nominal Ø D"}, {"const": "kern", "title": "Tap drill Ø"}]}
         }
       },
-      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 76 Undercut"}]
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 76"}]
+    }, {
+      "name": "freistich509",
+      "effect": "edit",
+      "input_schema": {
+        "type": "object",
+        "x-solidcraft-icon": "icons/din509.svg",
+        "x-solidcraft-field-order": "declared",
+        "x-solidcraft-submit-label": "Create undercut",
+        "required": ["welle", "bund", "form", "beanspruchung", "radius"],
+        "properties": {
+          "welle": {"type": "array", "title": "Shaft face", "description": "The cylindrical face of the shaft (finished diameter d1).", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "bund": {"type": "array", "title": "Shoulder face", "description": "The planar face where the shaft ends.", "minItems": 1, "maxItems": 1, "x-solidcraft-selection": {"version": 1, "accept": ["face"]}},
+          "form": {"type": "string", "title": "Form", "default": "E", "oneOf": [{"const": "E", "title": "E (cylinder machined)"}, {"const": "F", "title": "F (cylinder and face machined)"}]},
+          "beanspruchung": {"type": "string", "title": "Loading", "default": "normal", "oneOf": [{"const": "normal", "title": "Normal"}, {"const": "erhoeht", "title": "Increased fatigue strength"}]},
+          "radius": {"type": "string", "title": "Radius r", "default": "auto", "description": "auto = smallest r for the diameter", "enum": ["auto", "0.2", "0.4", "0.6", "0.8", "1", "1.2", "1.6", "2.5", "4"]}
+        }
+      },
+      "slots": [{"kind": "ribbon", "name": "Model", "label": "DIN 509"}]
     }],
     "limits": {"fuel": 1000000000, "memory_mib": 32, "deadline_ms": 5000}
   }
