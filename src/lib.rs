@@ -446,7 +446,10 @@ fn freistich509(p: &Value) -> Result<Value, PluginError> {
 fn durchmesser(df: f64, innen: bool, steigung: &str, bohrung: &str) -> Result<(f64, f64), PluginError> {
     let nah = |a: f64, b: f64| (a - b).abs() < 0.05;
     let regel_d = |d: f64| REGEL.iter().find(|x| nah(x.0, d)).map(|x| x.1);
-    let ist_kernloch = |dn: f64, pn: f64| df > dn - 1.0825 * pn - 0.05 && df < dn - pn + 0.05;
+    // 1e-6: a Ø exactly on a limit (M8: 6.8) must not drop out through floating-point rounding
+    let ist_kernloch = |dn: f64, pn: f64| {
+        df > dn - 1.0825 * pn - 0.05 - 1e-6 && df < dn - pn + 0.05 + 1e-6
+    };
     let manuell = match steigung {
         "auto" => None,
         t => Some(t.parse::<f64>().map_err(|e| invalid("steigung", e))?),

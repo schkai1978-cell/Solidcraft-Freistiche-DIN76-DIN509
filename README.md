@@ -14,6 +14,13 @@ the part and the dimensions from the standard.
 
 ![Screenshot](docs/Screenshot.png)
 
+## What's new in 0.4.1
+
+- Fixed: tapped holes modelled with a tap drill Ø exactly on the detection limit were not recognised.
+  The most common case is **Ø 6.8 for M8**, which is now detected as M8x1.25.
+- Changed as a result: with pitch `auto`, Ø 1.3 is now detected as M1.6 (before: M1.7) and Ø 2.1 as
+  M2.5 (before: M2.6). For M1.7 and M2.6, model the hole with the nominal Ø.
+
 ## What's new in 0.4.0
 
 - New command **DIN 509**: undercuts form E and F for shafts, for normal loading or increased
