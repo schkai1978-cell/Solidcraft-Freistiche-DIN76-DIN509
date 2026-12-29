@@ -184,10 +184,10 @@ fn freistich(p: &Value) -> Result<Value, PluginError> {
     let r = row[5];
     let dg = if innen { d + row[6] } else { d - row[6] };
     let rg = dg / 2.0;
-    let rn = d / 2.0;
 
-    // Base = g1 min; 30° flank, steeper only if g2 max would otherwise be exceeded
-    let h = (rn - rg).abs();
+    // Base = g1 min; 30° flank down to the selected face (bolt Ø, or the hole as modelled:
+    // tap drill or nominal Ø), steeper only if g2 max would otherwise be exceeded
+    let h = (radius - rg).abs();
     let lauf = (h * 3f64.sqrt()).min(g2 - g1);
     let winkel = (h / lauf).atan().to_degrees();
     let breite = g1 + lauf;
@@ -234,10 +234,11 @@ fn freistich(p: &Value) -> Result<Value, PluginError> {
     let sid = sketch["sketch"].clone();
     let q = r / std::f64::consts::SQRT_2;
     let (linie, bogen) = if innen {
-        // Groove outwards to dg, hole cleared to D over the width
+        // Groove outwards to dg
         let rin = (radius - 1.0).max(radius * 0.5);
+        let ende = g1 + lauf * (rg - rin) / h; // flank extended into the hole, past its wall
         (
-            json!([[r, rg], [g1, rg], [breite, rn], [breite, rin], [0.0, rin], [0.0, rg - r]]),
+            json!([[r, rg], [g1, rg], [ende, rin], [0.0, rin], [0.0, rg - r]]),
             json!({ "start": [0.0, rg - r], "through": [r - q, rg - r + q], "end": [r, rg] }),
         )
     } else {

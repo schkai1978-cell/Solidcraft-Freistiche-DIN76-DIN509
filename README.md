@@ -14,6 +14,11 @@ the part and the dimensions from the standard.
 
 ![Screenshot](docs/Screenshot.png)
 
+## What's new in 0.4.2
+
+- Fixed: for internal threads modelled with the tap drill Ø, the 30° flank now runs out at the wall of
+  the hole. Before, it ended at the nominal Ø with a step down to the hole.
+
 ## What's new in 0.4.1
 
 - Fixed: tapped holes modelled with a tap drill Ø exactly on the detection limit were not recognised.
@@ -72,7 +77,7 @@ The result is a regular **Revolve (cut)** with a sketch in the timeline, for exa
   undercut Ø dg.
 - **Profile**: the base length is g1 min, with the radius r at the shoulder. The flank is at 30°
   and only gets steeper if the undercut would otherwise be longer than g2 max. For internal threads
-  the hole is widened to the nominal Ø D over the width of the undercut.
+  the flank runs out at the wall of the hole as modelled, i.e. at the tap drill Ø or the nominal Ø.
 
 ## DIN 509: shaft undercut
 
