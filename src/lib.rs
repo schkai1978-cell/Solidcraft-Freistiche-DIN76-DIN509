@@ -226,7 +226,7 @@ fn freistich(p: &Value) -> Result<Value, PluginError> {
     }
 
     // Profile in the axial section: x along the axis away from the shoulder, y radial
-    let name = format!("Undercut DIN 76-{form} M{}x{}", fmt(d), fmt(pitch));
+    let name = free_name(&format!("Undercut DIN 76-{form} M{}x{}", fmt(d), fmt(pitch)), &["", " Sketch"])?;
     let sketch = run(
         "sketch.create",
         json!({ "plane": { "origin": s, "x_dir": u, "y_dir": e }, "name": format!("{name} Sketch") }),
@@ -371,7 +371,10 @@ fn freistich509(p: &Value) -> Result<Value, PluginError> {
         return Err(invalid("welle", format!("the shaft is shorter than the undercut (f = {} mm)", fmt(f))));
     }
 
-    let name = format!("Undercut DIN 509-{form} {}x{}", fmt(r), fmt(t1));
+    let name = free_name(
+        &format!("Undercut DIN 509-{form} {}x{}", fmt(r), fmt(t1)),
+        &["", " Sketch", " Fillet", " Fillet Sketch"],
+    )?;
     let profil = |titel: &str, linie: Value, bogen: Value, op: &str| -> Result<Value, PluginError> {
         let sk = run(
             "sketch.create",
@@ -524,6 +527,25 @@ fn num(v: &Value, key: &str) -> Result<f64, PluginError> {
 
 fn fmt(x: f64) -> String {
     format!("{}", (x * 100.0).round() / 100.0)
+}
+
+/// `base`, or `base (2)`, `base (3)`...: SolidCraft refuses two features of the same name (upper and
+/// lower case count as the same), so the name must be free with each of the endings `ends`.
+fn free_name(base: &str, ends: &[&str]) -> Result<String, PluginError> {
+    let design = run("document.inspect", json!({ "timeline": "summary", "bodies": false }))?;
+    let taken: Vec<String> = design["timeline"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|f| f["name"].as_str().map(str::to_lowercase))
+        .collect();
+    let mut name = base.to_string();
+    let mut i = 2;
+    while ends.iter().any(|end| taken.contains(&format!("{name}{end}").to_lowercase())) {
+        name = format!("{base} ({i})");
+        i += 1;
+    }
+    Ok(name)
 }
 
 fn run(command: &str, args: Value) -> Result<Value, PluginError> {

@@ -14,6 +14,11 @@ the part and the dimensions from the standard.
 
 ![Screenshot](docs/Screenshot.png)
 
+## What's new in 0.4.3
+
+- Fixed: a second undercut of the same form and size in one design failed with "another feature is
+  called …". It now works, and its features are numbered, for example *Undercut DIN 76-A M10x1.5 (2)*.
+
 ## What's new in 0.4.2
 
 - Fixed: for internal threads modelled with the tap drill Ø, the 30° flank now runs out at the wall of
