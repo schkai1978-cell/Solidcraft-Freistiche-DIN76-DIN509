@@ -39,7 +39,7 @@ the part and the dimensions from the standard.
   fatigue strength.
 - Error messages and the names of new features and sketches are now in English.
 - The ribbon button **DIN 76 Undercut** is now called **DIN 76**.
-- The repository is now called `Solidcraft-Freistiche-DIN76-DIN509`.
+- The repository is called `Solidcraft-Gewindefreistiche-DIN76` (from 0.4.0 to 0.4.3 it was named `Solidcraft-Freistiche-DIN76-DIN509`).
 
 ## Installation
 
