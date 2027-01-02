@@ -12,7 +12,9 @@ A SolidCraft plugin that cuts standard undercuts ("Freistiche") into a part:
 You only select the cylindrical face and the face where it ends. The plugin takes the diameter from
 the part and the dimensions from the standard.
 
-![Screenshot](docs/Screenshot.png)
+![Thread undercut to DIN 76](docs/din76.png)
+
+![Shaft undercut to DIN 509](docs/din509.png)
 
 ## What's new in 0.4.3
 

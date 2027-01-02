@@ -12,6 +12,7 @@
   "permissions": ["commands:document", "commands:model", "commands:inspect", "commands:sketch", "commands:solid"],
   "files": [
     { "asset": "din76-freistich.zip", "role": "package" },
-    { "path": "Screenshot.png", "role": "image" }
+    { "path": "docs/din76.png", "role": "image" },
+    { "path": "docs/din509.png", "role": "image" }
   ]
 }
